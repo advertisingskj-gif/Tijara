@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TIJARA Colour Prediction – Roz Jeeto</title>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1635040764211470');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1635040764211470&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700;900&family=Noto+Sans+Devanagari:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red: #FF2D2D;
+      --green: #00E87A;
+      --gold: #FFD700;
+      --dark: #0A0A0F;
+      --card: #12121A;
+      --border: rgba(255,215,0,0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--dark);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* BG animated gradient */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,45,45,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0,232,122,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 20% 60%, rgba(255,215,0,0.06) 0%, transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Noise grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wrapper { position: relative; z-index: 1; }
+
+    /* ===== TOP STICKY WHATSAPP BAR ===== */
+    .top-wa-bar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: linear-gradient(135deg, #1a1a24, #0f0f18);
+      border-bottom: 1px solid rgba(37,211,102,0.25);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(12px);
+    }
+
+    .top-wa-text {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      flex: 1;
+    }
+
+    .top-wa-text strong {
+      color: #fff;
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .top-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 10px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.35);
+      animation: ctaPulse 2.5s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      text-align: center;
+      padding: 48px 20px 20px;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(255,215,0,0.12), rgba(255,215,0,0.04));
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 20px;
+      margin-bottom: 24px;
+    }
+
+    .logo-badge .dot-row {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.r { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .dot.g { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.v { background: #A855F7; box-shadow: 0 0 8px #A855F7; }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      line-height: 1;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #fff 0%, var(--gold) 60%, #FF8C00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: rgba(255,255,255,0.6);
+      margin-top: 8px;
+      font-weight: 400;
+    }
+
+    /* ===== COLOUR BALLS ANIMATION ===== */
+    .balls-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 36px auto;
+      padding: 0 20px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .ball {
+      width: clamp(52px, 12vw, 72px);
+      height: clamp(52px, 12vw, 72px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(0.75rem, 2vw, 1rem);
+      letter-spacing: 1px;
+      position: relative;
+      animation: float 3s ease-in-out infinite;
+    }
+    .ball:nth-child(2) { animation-delay: 0.4s; }
+    .ball:nth-child(3) { animation-delay: 0.8s; }
+    .ball:nth-child(4) { animation-delay: 1.2s; }
+    .ball:nth-child(5) { animation-delay: 1.6s; }
+
+    .ball.red {
+      background: radial-gradient(circle at 35% 35%, #ff6b6b, var(--red) 70%);
+      box-shadow: 0 8px 32px rgba(255,45,45,0.5), inset 0 2px 4px rgba(255,255,255,0.2);
+      color: #fff;
+    }
+    .ball.green {
+      background: radial-gradient(circle at 35% 35%, #6affc0, var(--green) 70%);
+      box-shadow: 0 8px 32px rgba(0,232,122,0.5), inset 0 2px 4px rgba(255,255,255,0.2);
+      color: #012;
+    }
+    .ball.violet {
+      background: radial-gradient(circle at 35% 35%, #c084fc, #7c3aed 70%);
+      box-shadow: 0 8px 32px rgba(124,58,237,0.5), inset 0 2px 4px rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ===== LIVE TICKER ===== */
+    .ticker-wrap {
+      background: rgba(255,215,0,0.06);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      padding: 12px 0;
+      margin-bottom: 40px;
+    }
+
+    .ticker {
+      display: flex;
+      gap: 40px;
+      animation: ticker 18s linear infinite;
+      white-space: nowrap;
+    }
+
+    .tick-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .tick-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== STATS BAR ===== */
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 0 20px;
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 24px;
+      text-align: center;
+      min-width: 120px;
+      flex: 1;
+      max-width: 180px;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--gold), #FF8C00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== FEATURES ===== */
+    .section { padding: 0 20px; max-width: 600px; margin: 0 auto 48px; }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .feat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .feat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,215,0,0.4);
+    }
+
+    .feat-icon { font-size: 1.8rem; }
+
+    .feat-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .feat-desc {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.5;
+    }
+
+    /* ===== PREDICTIONS PREVIEW ===== */
+    .pred-section {
+      max-width: 600px;
+      margin: 0 auto 48px;
+      padding: 0 20px;
+    }
+
+    .pred-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .pred-header {
+      background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,140,0,0.05));
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pred-header-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,45,45,0.15);
+      border: 1px solid rgba(255,45,45,0.3);
+      border-radius: 50px;
+      padding: 4px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 1px;
+    }
+
+    .live-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: pulse 1.2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .pred-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .pred-row:last-child { border-bottom: none; }
+
+    .pred-period {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .pred-colour {
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .colour-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill-red { background: rgba(255,45,45,0.15); color: var(--red); border: 1px solid rgba(255,45,45,0.3); }
+    .pill-green { background: rgba(0,232,122,0.12); color: var(--green); border: 1px solid rgba(0,232,122,0.25); }
+    .pill-violet { background: rgba(168,85,247,0.12); color: #c084fc; border: 1px solid rgba(168,85,247,0.25); }
+
+    .pred-result {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .win { color: var(--green); }
+    .blur-result {
+      filter: blur(5px);
+      user-select: none;
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .unlock-msg {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      border-top: 1px solid var(--border);
+    }
+
+    .unlock-msg span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials { max-width: 600px; margin: 0 auto 48px; padding: 0 20px; }
+
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .testi-card::before {
+      content: '"';
+      position: absolute;
+      top: 10px; left: 16px;
+      font-size: 4rem;
+      line-height: 1;
+      color: rgba(255,215,0,0.1);
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .testi-text {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+      padding-top: 12px;
+    }
+
+    .testi-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .testi-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .testi-name { font-size: 0.82rem; font-weight: 700; color: var(--gold); }
+    .testi-loc { font-size: 0.72rem; color: rgba(255,255,255,0.35); }
+
+    .stars { color: var(--gold); font-size: 0.75rem; margin-top: 2px; }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      max-width: 600px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      text-align: center;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(0,232,122,0.08), rgba(0,200,100,0.04));
+      border: 1px solid rgba(0,232,122,0.25);
+      border-radius: 24px;
+      padding: 36px 24px;
+    }
+
+    .cta-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .cta-subtext {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 18px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(37,211,102,0.35), 0 2px 8px rgba(0,0,0,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      justify-content: center;
+      max-width: 360px;
+      animation: ctaPulse 2.5s ease-in-out infinite;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(37,211,102,0.5);
+    }
+
+    @keyframes ctaPulse {
+      0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.35); }
+      50% { box-shadow: 0 8px 48px rgba(37,211,102,0.6); }
+    }
+
+    .wa-icon { font-size: 1.4rem; }
+
+    .free-tag {
+      display: inline-block;
+      background: rgba(255,215,0,0.12);
+      border: 1px solid rgba(255,215,0,0.25);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    /* ===== DISCLAIMER ===== */
+    .disclaimer {
+      max-width: 600px;
+      margin: 0 auto 40px;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.2);
+      line-height: 1.6;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- TOP STICKY WA BAR -->
+  <div class="top-wa-bar">
+    <div class="top-wa-text">
+      <strong>🔥 TIJARA Colour Prediction</strong>
+      Free signals — aaj hi join karo!
+    </div>
+    <a class="top-wa-btn" href="https://wa.me/917576886147?text=Hi%20TIJARA%20Bhai%2C%20mujhe%20Colour%20Prediction%20signals%20chahiye!" target="_blank">
+      💬 Hi Karo
+    </a>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-badge">
+      <div class="dot-row">
+        <span class="dot r"></span>
+        <span class="dot g"></span>
+        <span class="dot v"></span>
+      </div>
+      <span class="logo-text">TIJARA Official</span>
+    </div>
+    <h1>TIJARA<br>COLOUR<br>PREDICTION</h1>
+    <p class="subtitle">India Ka #1 Colour Prediction Expert 🇮🇳</p>
+
+    <div style="margin-top: 28px;">
+      <a href="https://wa.me/917576886147?text=Hi%20TIJARA%20Bhai%2C%20mujhe%20Colour%20Prediction%20signals%20chahiye!" target="_blank"
+        style="display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:1.15rem;padding:20px 40px;border-radius:50px;text-decoration:none;box-shadow:0 8px 36px rgba(37,211,102,0.45);animation:ctaPulse 2.5s ease-in-out infinite;">
+        <span style="font-size:1.6rem;">💬</span>
+        WhatsApp Par Join Karo — FREE
+      </a>
+    </div>
+  </header>
+
+  <!-- COLOUR BALLS -->
+  <div class="balls-row">
+    <div class="ball red">RED</div>
+    <div class="ball green">GREEN</div>
+    <div class="ball violet">VIOLET</div>
+    <div class="ball red">RED</div>
+    <div class="ball green">GREEN</div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="tick-item"><span class="tick-dot" style="background:#00E87A"></span> WIN ₹2,400 — Ramesh, Lucknow</span>
+      <span class="tick-item"><span class="tick-dot" style="background:#FF2D2D"></span> WIN ₹5,000 — Priya, Delhi</span>
+      <span class="tick-item"><span class="tick-dot" style="background:#A855F7"></span> WIN ₹1,800 — Ajay, Mumbai</span>
+      <span class="tick-item"><span class="tick-dot" style="background:#00E87A"></span> WIN ₹3,200 — Sunita, Jaipur</span>
+      <span class="tick-item"><span class="tick-dot" style="background:#FF2D2D"></span> WIN ₹4,500 — Rohit, Bareilly</span>
+      <span class="tick-item"><span class="tick-dot" style="background:#A855F7"></span> WIN ₹2,100 — Kavita, Agra</span>
+      <!-- duplicate for infinite -->
+      <span class="tick-item"><span class="tick-dot" style="background:#00E87A"></span> WIN ₹2,400 — Ramesh, Lucknow</span>
+      <span class="tick-item"><span class="tick-dot" style="background:#FF2D2D"></span> WIN ₹5,000 — Priya, Delhi</span>
+      <span class="tick-item"><span class="tick-dot" style="background:#A855F7"></span> WIN ₹1,800 — Ajay, Mumbai</span>
+      <span class="tick-item"><span class="tick-dot" style="background:#00E87A"></span> WIN ₹3,200 — Sunita, Jaipur</span>
+      <span class="tick-item"><span class="tick-dot" style="background:#FF2D2D"></span> WIN ₹4,500 — Rohit, Bareilly</span>
+      <span class="tick-item"><span class="tick-dot" style="background:#A855F7"></span> WIN ₹2,100 — Kavita, Agra</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-num">12K+</div>
+      <div class="stat-label">Active Members</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">89%</div>
+      <div class="stat-label">Win Rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">₹50L+</div>
+      <div class="stat-label">Members Ne Jeeta</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3 Yr</div>
+      <div class="stat-label">Experience</div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section">
+    <div class="section-title">Kyun Join Karein? 🔥</div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <div class="feat-title">Daily Predictions</div>
+        <div class="feat-desc">Har din accurate colour signals milenge — FREE mein</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">Instant Signals</div>
+        <div class="feat-desc">Game shuru hone se pehle WhatsApp pe signal aata hai</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <div class="feat-title">100% Trusted</div>
+        <div class="feat-desc">3 saal se trusted naam, screenshot proofs daily</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🤝</div>
+        <div class="feat-title">Personal Support</div>
+        <div class="feat-desc">Koi bhi doubt — directly TIJARA Bhai se baat karo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREDICTIONS PREVIEW -->
+  <div class="pred-section">
+    <div class="section-title">Today's Signals 🎰</div>
+    <div class="pred-card">
+      <div class="pred-header">
+        <span class="pred-header-title">TIJARA Colour Signal Board</span>
+        <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+      </div>
+
+      <div class="pred-row">
+        <span class="pred-period">Period #20240</span>
+        <span class="colour-pill pill-green">🟢 GREEN</span>
+        <span class="pred-result win">✅ WIN</span>
+      </div>
+      <div class="pred-row">
+        <span class="pred-period">Period #20241</span>
+        <span class="colour-pill pill-red">🔴 RED</span>
+        <span class="pred-result win">✅ WIN</span>
+      </div>
+      <div class="pred-row">
+        <span class="pred-period">Period #20242</span>
+        <span class="colour-pill pill-violet">🟣 VIOLET</span>
+        <span class="pred-result win">✅ WIN</span>
+      </div>
+      <div class="pred-row">
+        <span class="pred-period">Period #20243</span>
+        <span class="colour-pill pill-green">🟢 GREEN</span>
+        <span class="pred-result win">✅ WIN</span>
+      </div>
+      <div class="pred-row">
+        <span class="pred-period">Period #20244 🔐</span>
+        <span class="blur-result">🔴 RED</span>
+        <span class="blur-result">Join Karo</span>
+      </div>
+      <div class="pred-row">
+        <span class="pred-period">Period #20245 🔐</span>
+        <span class="blur-result">🟢 GREEN</span>
+        <span class="blur-result">Join Karo</span>
+      </div>
+
+      <div class="unlock-msg">
+        🔓 Baaki signals unlock karne ke liye <span>WhatsApp par Join Karo</span> — Bilkul FREE!
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="testimonials">
+    <div class="section-title">Members Ki Baat 💬</div>
+
+    <div class="testi-card">
+      <p class="testi-text">Pehle try kiya tha toh laga nahi chalega, but TIJARA Bhai ke signals se aaj tak ka best month raha. ₹18,000 se zyada jeeta hoon is mahine. Bilkul sach bol raha hoon bhai!</p>
+      <div class="testi-user">
+        <div class="testi-avatar" style="background: linear-gradient(135deg, #FF2D2D, #FF6B6B);">R</div>
+        <div>
+          <div class="testi-name">Rohit K. — Bareilly, UP</div>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <p class="testi-text">Main ghar se kaam karti hoon, TIJARA ke signals se side income ho jaati hai daily. Bohot easy aur accurate hain predictions. Highly recommended!</p>
+      <div class="testi-user">
+        <div class="testi-avatar" style="background: linear-gradient(135deg, #A855F7, #7c3aed);">P</div>
+        <div>
+          <div class="testi-name">Priya S. — Lucknow, UP</div>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <p class="testi-text">3 mahine se follow kar raha hoon. Win rate sach mein 85%+ hai. Aur TIJARA Bhai personally respond karte hain — yahi cheez alag karti hai baaki sab se.</p>
+      <div class="testi-user">
+        <div class="testi-avatar" style="background: linear-gradient(135deg, #00E87A, #00b860);">A</div>
+        <div>
+          <div class="testi-name">Ajay M. — Delhi NCR</div>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-box">
+      <div class="free-tag">✨ Bilkul FREE — Limited Spots</div>
+      <div class="cta-headline">Aaj Hi Join Karo<br>& Jeeto Daily! 🏆</div>
+      <p class="cta-subtext">Sirf WhatsApp pe ek message karo — TIJARA Bhai khud guide karenge. Koi registration nahi, koi fees nahi.</p>
+      <!-- ⬇️ YAHAN APNA WHATSAPP NUMBER DAAL DO -->
+      <a class="cta-btn" href="https://wa.me/917576886147?text=Hi%20TIJARA%20Bhai%2C%20mujhe%20Colour%20Prediction%20signals%20chahiye!" target="_blank">
+        <span class="wa-icon">💬</span>
+        WhatsApp Par Join Karo — FREE
+      </a>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    ⚠️ Disclaimer: Colour Prediction games mein financial risk hota hai. TIJARA sirf entertainment aur analysis purpose ke liye signals share karta hai. Kripya apni zimmedari pe khelen. 18+ only.
+  </div>
+
+</div>
+</body>
+</html>
